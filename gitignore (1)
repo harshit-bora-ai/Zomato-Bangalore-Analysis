@@ -1,0 +1,5 @@
+zomato.csv
+*.zip
+upload/
+__pycache__/
+.DS_Store

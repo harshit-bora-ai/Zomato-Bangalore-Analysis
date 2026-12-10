@@ -1,0 +1,12 @@
+// Power BI measures (tables: restaurants, restaurant_cuisines)
+Restaurants = DISTINCTCOUNT ( restaurants[restaurant_id] )
+Average Rating = AVERAGE ( restaurants[rate] )            // blanks (unrated) are skipped
+Average Cost for Two = AVERAGE ( restaurants[approx_cost] )
+% Online Order = DIVIDE ( SUM ( restaurants[online_order] ), [Restaurants] )
+% Rated 4+ =
+DIVIDE (
+    CALCULATE ( [Restaurants], restaurants[rate] >= 4 ),
+    CALCULATE ( [Restaurants], NOT ISBLANK ( restaurants[rate] ) )
+)
+// Calculated column for readable labels
+Online Order = IF ( restaurants[online_order] = 1, "Online", "Offline" )
